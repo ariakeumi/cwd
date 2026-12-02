@@ -2,9 +2,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { getComments } from './getComments'
 
 describe('getComments slug normalization', () => {
-  const createMockContext = (slug: string) => {
+  const createMockContext = (slug: string, comments: Array<{ id: number; parentId: number | null; name: string; email: string }> = [], nested?: string) => {
     const bindMock = vi.fn().mockReturnValue({
-      all: vi.fn().mockResolvedValue({ results: [] }),
+      all: vi.fn().mockResolvedValueOnce({ results: comments }).mockResolvedValue({ results: [] }),
       first: vi.fn().mockResolvedValue(null)
     })
     
@@ -16,6 +16,7 @@ describe('getComments slug normalization', () => {
       req: {
         query: (key: string) => {
            if (key === 'post_slug') return slug
+           if (key === 'nested') return nested
            return undefined
         }
       },
@@ -80,5 +81,22 @@ describe('getComments slug normalization', () => {
     const allArgs = calls.flat()
     
     expect(allArgs).toContain('/')
+  })
+
+  it.each(['true', 'false'])('keeps author emails private with nested=%s', async (nested) => {
+    const { c } = createMockContext('/about/', [
+      { id: 1, parentId: null, name: 'Reader', email: 'reader@example.test' },
+      { id: 2, parentId: 1, name: 'Author', email: 'author@example.test' },
+    ], nested)
+
+    await getComments(c)
+
+    const [response] = c.json.mock.calls[0]
+    const [root] = response.data
+    const reply = nested === 'true' ? root.replies[0] : response.data[1]
+    expect(root.avatar).toMatch(/^https:\/\/gravatar\.com\/avatar\/[a-f0-9]{32}\?/)
+    expect(reply).toMatchObject({ id: 2, parentId: 1 })
+    expect(root).not.toHaveProperty('email')
+    expect(reply).not.toHaveProperty('email')
   })
 })

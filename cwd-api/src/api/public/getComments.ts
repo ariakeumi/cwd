@@ -101,10 +101,10 @@ export const getComments = async (c: Context<{ Bindings: Bindings }>) => {
     }
 
     // 2. 批量处理头像并格式化
-    const allComments = await Promise.all(results.map(async (row: any) => ({
-      ...row,
-      avatar: await getCravatar(row.email, row.name, avatar_prefix || undefined),
-      isAdmin: adminEmail && row.email === adminEmail,
+    const allComments = await Promise.all(results.map(async ({ email, ...comment }: any) => ({
+      ...comment,
+      avatar: await getCravatar(email, comment.name, avatar_prefix || undefined),
+      isAdmin: adminEmail && email === adminEmail,
       replies: []
     })))
 
