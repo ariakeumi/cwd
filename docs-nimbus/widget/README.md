@@ -21,3 +21,5 @@
 [使用文档](https://cwd.js.org) · [GitHub Discussions](https://github.com/anghunk/cwd/discussions)  
 
 </div>
+
+评论组件默认使用 16 px 正文字号、14 px 昵称字号；一级评论头像为 50 × 50 px，回复头像为 36 × 36 px。
