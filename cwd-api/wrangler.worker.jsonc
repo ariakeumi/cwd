@@ -1,0 +1,18 @@
+{
+  "name": "baka-cwd-git",
+  "main": "pages-entry.ts",
+  "compatibility_date": "2026-01-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../cwd-admin/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/", "/api/*", "/admin/*"]
+  },
+  "d1_databases": [
+    { "binding": "CWD_DB", "database_name": "cwd-comments", "database_id": "82ad7f6c-6e3d-4bfa-9663-3216e53c8cee" }
+  ],
+  "kv_namespaces": [
+    { "binding": "CWD_AUTH_KV", "id": "95b99102ac8648febf220419ea190782" }
+  ]
+}
