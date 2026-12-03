@@ -91,13 +91,6 @@
   margin-bottom: 24px;
 }
 
-.cwd-form-title {
-  margin: 0 0 16px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--cwd-text, #24292f);
-}
-
 .cwd-preview-container {
   margin-top: 16px;
   border-top: 1px solid var(--cwd-border, #d0d7de);

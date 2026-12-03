@@ -69,9 +69,6 @@ export class CommentForm extends Component {
 				onSubmit: (e) => this.handleSubmit(e),
 			},
 			children: [
-				// 标题
-				this.createTextElement('h3', this.t('formTitle'), 'cwd-form-title'),
-
 				// 表单字段
 				this.createElement('div', {
 					className: 'cwd-form-fields',
